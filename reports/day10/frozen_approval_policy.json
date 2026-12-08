@@ -1,0 +1,17 @@
+{
+  "model_file": "models/day9_lightgbm_raw.joblib",
+  "model_sha256": "378b66afbbf2a806aca1a760d83f42aad81e2c839d26dc45bc654902a7fc5bb1",
+  "calibration": "none",
+  "approval_rule": "predicted_pd <= cutoff_probability",
+  "cutoff_probability": 0.096,
+  "assumed_lgd": 0.6,
+  "selection_dataset": "validation",
+  "selection_rule": "Minimize absolute approved-count difference from the baseline.",
+  "candidate_cutoffs_pct": [
+    9.5,
+    9.6,
+    10.0
+  ],
+  "baseline_approved_count": 34023,
+  "selected_validation_approved_count": 34091
+}

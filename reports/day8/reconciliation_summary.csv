@@ -1,0 +1,5 @@
+section,expected,checks,passed,verified
+Baseline and 10% cutoff,17,17,17,True
+Three cutoff scenarios,12,12,12,True
+Risk deciles,20,20,20,True
+"Cutoff curves, 5% to 35%",124,124,124,True

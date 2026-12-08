@@ -1,0 +1,17 @@
+data/raw/
+data/processed/
+*.duckdb
+*.duckdb.wal
+.ipynb_checkpoints/
+__pycache__/
+
+/home-credit-default-risk.zip
+/home-credit-default-risk/
+/models/*.joblib
+/reports/day11/test_scored_portfolio.csv
+*.pbix
+*.pbit
+/.vscode/
+/反馈/
+/home_credit_pd.md
+/home_credit_pd_v2.md

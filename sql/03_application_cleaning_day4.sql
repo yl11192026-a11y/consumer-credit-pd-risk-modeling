@@ -1,0 +1,26 @@
+-- Run from the project root in one DuckDB session.
+CREATE OR REPLACE TEMP VIEW application_day3 AS
+SELECT * FROM read_parquet('data/processed/application_features_day3.parquet');
+
+CREATE OR REPLACE TEMP VIEW application_employment_clean AS
+SELECT
+    *,
+    NULLIF(DAYS_EMPLOYED, 365243) AS DAYS_EMPLOYED_CLEAN,
+    CASE WHEN DAYS_EMPLOYED = 365243 THEN 1 ELSE 0 END
+        AS DAYS_EMPLOYED_PLACEHOLDER_FLAG
+FROM application_day3;
+
+CREATE OR REPLACE TEMP VIEW application_income_clean AS
+SELECT
+    *,
+    CASE WHEN AMT_INCOME_TOTAL > 0 THEN LN(AMT_INCOME_TOTAL) END
+        AS LOG_INCOME_TOTAL
+FROM application_employment_clean;
+
+CREATE OR REPLACE TEMP VIEW application_features_day4 AS
+SELECT
+    *,
+    CAST(EXT_SOURCE_1 IS NULL AS INTEGER) AS EXT_SOURCE_1_MISSING_FLAG,
+    CAST(EXT_SOURCE_2 IS NULL AS INTEGER) AS EXT_SOURCE_2_MISSING_FLAG,
+    CAST(EXT_SOURCE_3 IS NULL AS INTEGER) AS EXT_SOURCE_3_MISSING_FLAG
+FROM application_income_clean;

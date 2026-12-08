@@ -1,0 +1,5 @@
+approval_group,applications,observed_events,event_rate_pct
+Both,31984,1230,3.845672836418209
+Logistic only,2069,250,12.08313194780087
+LightGBM only,2253,205,9.098979138925877
+Neither,9821,2039,20.761633234904796

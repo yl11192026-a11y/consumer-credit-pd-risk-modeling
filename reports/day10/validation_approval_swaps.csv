@@ -1,0 +1,3 @@
+group,applications,observed_events,event_rate_pct,total_credit
+Logistic only,2185,248,11.350114416475973,1265897308.5
+LightGBM only,2185,200,9.153318077803203,1263511575.0
